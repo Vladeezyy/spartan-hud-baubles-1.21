@@ -7,7 +7,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /** The NeoForge events of the test scenes (dev runs only: port/ is not in the jar). */
@@ -34,13 +34,13 @@ public final class NeoForgeSceneHooks
 	}
 
 	@SubscribeEvent
-	public static void onRenderGuiPre(RenderGuiEvent.Pre event)
+	public static void onRenderGuiPre(RenderHudEvent.Pre event)
 	{
 		DevScene.onFrame();
 	}
 
 	@SubscribeEvent
-	public static void onRenderGuiPost(RenderGuiEvent.Post event)
+	public static void onRenderGuiPost(RenderHudEvent.Post event)
 	{
 		StressScene.onFrame();
 	}

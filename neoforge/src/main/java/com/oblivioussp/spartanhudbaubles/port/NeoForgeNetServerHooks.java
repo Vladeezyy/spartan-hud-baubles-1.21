@@ -6,8 +6,11 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.oblivioussp.spartanhudbaubles.ModSpartanHUDBaubles;
 
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -29,11 +32,11 @@ public final class NeoForgeNetServerHooks
 	{
 		if(!"netserver".equals(System.getProperty("spartanhudbaubles.scene")))
 			return;
-		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent ev) -> ev.getDispatcher().register(Commands.literal("shbtest").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-				.then(Commands.literal("set").then(Commands.argument("slot", StringArgumentType.string())
-						.then(Commands.argument("index", IntegerArgumentType.integer(0)).then(Commands.argument("item", ItemArgument.item(ev.getBuildContext()))
+		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent ev) -> ev.getDispatcher().register(Commands.literal("shbtest").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+				.then(Commands.literal("set").then(Commands.argument("slot", StringArgument.string())
+						.then(Commands.argument("index", IntegerArgument.integer(0)).then(Commands.argument("item", ItemArgument.item())
 								.executes(context -> set(context, 1))
-								.then(Commands.argument("count", IntegerArgumentType.integer(1)).executes(context -> set(context, IntegerArgumentType.getInteger(context, "count"))))))))));
+								.then(Commands.argument("count", IntegerArgument.integer(1)).executes(context -> set(context, IntegerArgumentType.getInteger(context, "count"))))))))));
 	}
 
 	private static int set(CommandContext<CommandSourceStack> context, int count) throws CommandSyntaxException

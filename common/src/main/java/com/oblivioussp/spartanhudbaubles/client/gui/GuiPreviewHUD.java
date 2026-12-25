@@ -3,8 +3,8 @@ package com.oblivioussp.spartanhudbaubles.client.gui;
 import com.oblivioussp.spartanhudbaubles.ModSpartanHUDBaubles;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -59,19 +59,19 @@ public class GuiPreviewHUD extends Screen
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+	public void extractBackground(GuiGraphicsExtractor graphics)
 	{
 		// In game the world and its HUD stay visible behind the preview
 		if(minecraft.level == null)
-			super.extractBackground(graphics, mouseX, mouseY, partialTick);
+			super.extractBackground(graphics);
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks)
+	public void extractRenderState(GuiGraphicsExtractor graphics)
 	{
 		int textWidth = Math.max(font.width(title), font.width(hint)) + 8;
 		textY = overlapsHud(width / 2 - textWidth / 2, 4, textWidth, 26) ? height / 2 - 50 : 8;
-		super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+		super.extractRenderState(graphics);
 		graphics.centeredText(font, title, width / 2, textY, 0xFFFFFF);
 		graphics.centeredText(font, hint, width / 2, textY + 12, 0xA0A0A0);
 
@@ -84,39 +84,39 @@ public class GuiPreviewHUD extends Screen
 			// Draw the Hotbar
 			int halfWidth = width / 2;
 			int halfHeight = height / 2;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_SPRITE, halfWidth - 91, height - 22, 182, 22);
+			graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_SPRITE, halfWidth - 91, height - 22, 182, 22);
 			if(offhandSide == HumanoidArm.LEFT)
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, halfWidth - 91 - 29, height - 23, 29, 24);
+				graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_LEFT_SPRITE, halfWidth - 91 - 29, height - 23, 29, 24);
 			else
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_RIGHT_SPRITE, halfWidth + 91, height - 23, 29, 24);
+				graphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_RIGHT_SPRITE, halfWidth + 91, height - 23, 29, 24);
 
 			// Draw the crosshair
-			graphics.blitSprite(RenderPipelines.CROSSHAIR, CROSSHAIR_SPRITE, (width - 15) / 2, (height - 15) / 2, 15, 15);
+			graphics.blitSprite(GuiPipeline.CROSSHAIR, CROSSHAIR_SPRITE, (width - 15) / 2, (height - 15) / 2, 15, 15);
 
 			// Draw the XP bar
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, halfWidth - 91, height - 32 + 3, 182, 5);
+			graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, halfWidth - 91, height - 32 + 3, 182, 5);
 
 			// Draw Armor
 			int armorHeight = height - 49;
 			for(int i = 0; i < 10; i++)
 			{
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ARMOR_FULL_SPRITE, halfWidth - 91 + i * 8, armorHeight, 9, 9);
+				graphics.blitSprite(GuiPipeline.TEXTURED, ARMOR_FULL_SPRITE, halfWidth - 91 + i * 8, armorHeight, 9, 9);
 			}
 
 			// Draw Health
 			int healthHeight = height - 39;
 			for(int i = 0; i < 10; i++)
 			{
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_CONTAINER_SPRITE, halfWidth - 91 + i * 8, healthHeight, 9, 9);
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HEART_FULL_SPRITE, halfWidth - 91 + i * 8, healthHeight, 9, 9);
+				graphics.blitSprite(GuiPipeline.TEXTURED, HEART_CONTAINER_SPRITE, halfWidth - 91 + i * 8, healthHeight, 9, 9);
+				graphics.blitSprite(GuiPipeline.TEXTURED, HEART_FULL_SPRITE, halfWidth - 91 + i * 8, healthHeight, 9, 9);
 			}
 
 			// Draw Hunger
 			int hungerHeight = height - 39;
 			for(int i = 0; i < 10; i++)
 			{
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FOOD_EMPTY_SPRITE, halfWidth + 82 - i * 8, hungerHeight, 9, 9);
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FOOD_FULL_SPRITE, halfWidth + 82 - i * 8, hungerHeight, 9, 9);
+				graphics.blitSprite(GuiPipeline.TEXTURED, FOOD_EMPTY_SPRITE, halfWidth + 82 - i * 8, hungerHeight, 9, 9);
+				graphics.blitSprite(GuiPipeline.TEXTURED, FOOD_FULL_SPRITE, halfWidth + 82 - i * 8, hungerHeight, 9, 9);
 			}
 
 			// Draw the hover text for recently equipped items

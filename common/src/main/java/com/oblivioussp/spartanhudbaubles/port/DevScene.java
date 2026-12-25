@@ -279,7 +279,7 @@ public final class DevScene
 				check("preview: 7 dummy slots, bottom right", preview.getHud().getWidth() == 130 && preview.getHud().getLastX() == mc.getWindow().getGuiScaledWidth() - 130, preview.getHud().getLastX());
 				check("preview: no lone button, title and hint at the top", preview.children().isEmpty() && preview.getTextY() == 8, preview.children().size() + ", text at " + preview.getTextY());
 			}
-			mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0));
+			mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0, false));
 		});
 		at(t += 5, mc -> {
 			check("Escape returns to the config GUI", isConfigScreen(mc.gui.screen()), mc.gui.screen());
@@ -457,7 +457,7 @@ public final class DevScene
 					shot(mc, "preview_menu");
 				}
 				case 50 -> {
-					mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0));
+					mc.gui.screen().keyPressed(new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0, false));
 					mc.gui.screen().onClose();
 					watchScreens = 8;
 				}
@@ -487,7 +487,7 @@ public final class DevScene
 			return;
 		List<AbstractWidget> found = new ArrayList<>();
 		collectWidgets(screen.children(), found);
-		String signature = screen.getClass().getSimpleName() + " " + found.stream().filter(w -> w.visible).map(w -> w.getMessage().getString() + "@" + w.getX() + "," + w.getY()).toList();
+		String signature = screen.getClass().getSimpleName() + " " + found.stream().filter(AbstractWidget::isVisible).map(w -> w.getMessage().getString() + "@" + w.getX() + "," + w.getY()).toList();
 		if(signature.equals(lastScreen))
 			return;
 		lastScreen = signature;

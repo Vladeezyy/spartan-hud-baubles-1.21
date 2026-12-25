@@ -10,10 +10,9 @@ import com.oblivioussp.spartanhudbaubles.util.Config;
 import com.oblivioussp.spartanhudbaubles.platform.Platform;
 import com.oblivioussp.spartanhudbaubles.util.SkinType;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -214,7 +213,7 @@ public class HudElementBaubles extends HudElement
 			int drawY = y;
 			for(int[] v : vPieces)
 			{
-				graphics.blit(RenderPipelines.GUI_TEXTURED, HUD, drawX, drawY, u[0], v[0], u[1], v[1], 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED, HUD, drawX, drawY, u[0], v[0], u[1], v[1], 256, 256);
 				drawY += v[1];
 			}
 			drawX += u[1];
@@ -258,9 +257,9 @@ public class HudElementBaubles extends HudElement
 
 	/**
 	 * Draws the HUD element: the loader puts it right above the experience bar, where the original drew it (NeoForge:
-	 * a GUI layer above VanillaGuiLayers.EXPERIENCE_LEVEL, Fabric: a mixin at the end of Gui.renderExperienceLevel)
+	 * a HUD layer above VanillaHudLayers.EXPERIENCE_LEVEL, Fabric: a mixin at the end of Gui.renderExperienceLevel)
 	 */
-	public static void onHUDOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker)
+	public static void onHUDOverlay(GuiGraphicsExtractor graphics)
 	{
 		Minecraft mc = Minecraft.getInstance();
 		if(Config.DISABLE_HUD.get() || mc.gui.hud.isHidden() || mc.player == null)

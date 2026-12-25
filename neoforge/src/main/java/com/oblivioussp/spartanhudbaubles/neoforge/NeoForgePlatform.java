@@ -13,7 +13,7 @@ import com.oblivioussp.spartanhudbaubles.platform.Platform;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -80,7 +80,7 @@ public class NeoForgePlatform implements Platform
 	@Override
 	public void drawModIcon(GuiGraphicsExtractor graphics, int x, int y)
 	{
-		graphics.blit(RenderPipelines.GUI_TEXTURED, CURIOS_ICON, x, y, 0, 0, 10, 10, 10, 10);
+		graphics.blit(GuiPipeline.TEXTURED, CURIOS_ICON, x, y, 0, 0, 10, 10, 10, 10);
 	}
 
 	@Override

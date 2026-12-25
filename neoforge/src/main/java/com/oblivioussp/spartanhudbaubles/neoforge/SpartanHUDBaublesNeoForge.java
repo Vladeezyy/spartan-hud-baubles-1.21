@@ -12,10 +12,10 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 
 @Mod(value = ModSpartanHUDBaubles.ID, dist = Dist.CLIENT)
 public class SpartanHUDBaublesNeoForge
@@ -26,7 +26,7 @@ public class SpartanHUDBaublesNeoForge
 		// The config GUI in the mods menu, with the HUD Preview button
 		container.registerExtensionPoint(IConfigScreenFactory.class, (modContainer, parent) -> new ConfigurationScreen(container, parent, GuiConfigSHB::new));
 		// The original drew after the experience bar
-		modBus.addListener((RegisterGuiLayersEvent ev) -> ev.registerAbove(VanillaGuiLayers.EXPERIENCE_LEVEL, HudElementBaubles.LAYER, HudElementBaubles::onHUDOverlay));
+		modBus.addListener((RegisterHudLayersEvent ev) -> ev.registerAbove(VanillaHudLayers.EXPERIENCE_LEVEL, HudElementBaubles.LAYER, HudElementBaubles::onHUDOverlay));
 		modBus.addListener(FMLClientSetupEvent.class, ev -> Log.info("Finished client setup!"));
 	}
 }

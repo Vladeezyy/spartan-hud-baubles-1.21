@@ -246,3 +246,15 @@ NeoForge 26.3.0.95, Curios 17.0.0-beta.3+26.3 (a beta), JEI 31.16, Java 25. NeoF
 ## Release 1.0.0.4 (2026-10-31)
 
 - The fix above. Client scene 85/85; the release jar on the real NeoForge server, with Curios and alone: starts clean.
+
+## 26.4 (branch mc/26.4, 2026-12-25, 1.0.0.4+26.4.1)
+
+NeoForge 26.4.1.5-beta, Curios 18.0.0-beta.2+26.4 (a beta), JEI 32.5, Java 25. NeoForge only: Trinkets has no 26.4 version.
+
+- `RenderPipelines` for GUI drawing is `GuiPipeline`; the HUD layer is registered in `RegisterHudLayersEvent` and has no
+  DeltaTracker argument; `Screen.extractRenderState` takes only the graphics.
+- Tests: `RenderGuiEvent` is `RenderHudEvent`, `KeyEvent` has a `repeat` argument, `AbstractWidget.visible` is
+  `isVisible()`. `tools/nettest.sh` takes the port from `NET_PORT`.
+- **Verified** (26.4.1): client scene 85/85; a client on a dedicated server, Curios equipped on the server, 6/6; the
+  screenshots look as on 26.3; release jar on a real NeoForge 26.4.1.5-beta server alone and with Curios; dev server on
+  Minecraft 26.4 (NeoForge 26.4.0.34-beta). Not run: Sodium, Iris and the other compatibility mods, the stress scene.

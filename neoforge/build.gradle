@@ -30,7 +30,7 @@ neoForge {
         netClient {
             client()
             systemProperty 'spartanhudbaubles.scene', 'net'
-            programArguments.addAll('--quickPlayMultiplayer', 'localhost:25565')
+            programArguments.addAll('--quickPlayMultiplayer', 'localhost:' + (project.findProperty('net_port') ?: '25565'))
         }
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
