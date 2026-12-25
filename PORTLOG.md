@@ -257,4 +257,4 @@ NeoForge 26.4.1.5-beta, Curios 18.0.0-beta.2+26.4 (a beta), JEI 32.5, Java 25. N
   `isVisible()`. `tools/nettest.sh` takes the port from `NET_PORT`.
 - **Verified** (26.4.1): client scene 85/85; a client on a dedicated server, Curios equipped on the server, 6/6; the
   screenshots look as on 26.3; release jar on a real NeoForge 26.4.1.5-beta server alone and with Curios; dev server on
-  Minecraft 26.4 (NeoForge 26.4.0.34-beta). Not run: Sodium, Iris and the other compatibility mods, the stress scene.
+  Minecraft 26.4 (NeoForge 26.4.0.34-beta). `tools/compattest.sh` (Sodium 0.9.4, Iris 1.12.5, Lithium, FerriteCore, Jade 26.4.3) on 26.4.1: 85/85. Not run: the stress scene.

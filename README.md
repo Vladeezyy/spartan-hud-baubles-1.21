@@ -124,7 +124,7 @@ Baubles icon. The Preview HUD has no lone **Done** button floating over the cros
 
 ## Compatibility
 
-Tested with Curios 18.0.0-beta.2 and JEI; on 26.3 also with Sodium, Iris, Lithium, FerriteCore and Jade. Any mod adding Curios slots or items works. Accessories is not supported directly (it may work through its Curios
+Tested with Curios 18.0.0-beta.2, JEI, Sodium, Iris, Lithium, FerriteCore and Jade. Any mod adding Curios slots or items works. Accessories is not supported directly (it may work through its Curios
 compatibility layer; not tested).
 
 ## Testing
@@ -139,7 +139,7 @@ compatibility layer; not tested).
   extreme offsets, one slot per line, leaving and rejoining the world.
 - **Multiplayer** (`tools/nettest.sh`): a client on a dedicated server, Curios equipped on the server: 6 checks.
 - **Release jar** on a real NeoForge **26.4.1.5 beta** server, with and without Curios: starts, no errors.
-- **Compatibility** runs with Sodium, Iris, Lithium, FerriteCore and Jade: on 26.3, not on 26.4 yet.
+- **Compatibility** runs with Sodium, Iris, Lithium, FerriteCore and Jade: on 26.3 and 26.4.1.
 - Details: [PORTLOG.md](PORTLOG.md).
 
 ## Source and credits
@@ -269,7 +269,7 @@ from its official pages.
   сдвиги, одна ячейка в ряду, выход и повторный вход в мир.
 - **Сетевая игра** (`tools/nettest.sh`): клиент на выделенном сервере, предметы надеваются на сервере: 6 проверок.
 - **Release jar** на настоящем сервере NeoForge **26.4.1.5 beta**, с Curios и без: запускается без ошибок.
-- **Совместимость** с Sodium, Iris, Lithium, FerriteCore и Jade: прогоны были на 26.3, на 26.4 пока нет.
+- **Совместимость** с Sodium, Iris, Lithium, FerriteCore и Jade: прогоны на 26.3 и 26.4.1.
 - Подробности: [PORTLOG.md](PORTLOG.md).
 
 ## Исходники и авторы
